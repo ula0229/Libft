@@ -12,33 +12,39 @@
 
 #include "libft.h"
 
+static void	copy_forward(unsigned char *d, const unsigned char *s, size_t len)
+{
+	size_t	i;
+
+	i = 0;
+	while (i < len)
+	{
+		d[i] = s[i];
+		i++;
+	}
+}
+
+static void	copy_backward(unsigned char *d, const unsigned char *s, size_t len)
+{
+	while (len > 0)
+	{
+		len--;
+		d[len] = s[len];
+	}
+}
+
 void	*ft_memmove(void *dst, const void *src, size_t len)
 {
 	unsigned char		*d;
 	const unsigned char	*s;
-	size_t				i;
 
 	if (!dst && !src)
 		return (NULL);
 	d = (unsigned char *)dst;
 	s = (const unsigned char *)src;
 	if (d < s)
-	{
-		i = 0;
-		while (i < len)
-		{
-			d[i] = s[i];
-			i = i + 1;
-		}
-	}
+		copy_forward(d, s, len);
 	else
-	{
-		i = len;
-		while (i > 0)
-		{
-			i = i - 1;
-			d[i] = s[i];
-		}
-	}
+		copy_backward(d, s, len);
 	return (dst);
 }
