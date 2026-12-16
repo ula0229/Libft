@@ -6,7 +6,7 @@
 /*   By: psaldana <psaldana@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 02:26:41 by psaldana          #+#    #+#             */
-/*   Updated: 2026/12/16 02:30:10 by psaldana         ###   ########.fr       */
+/*   Updated: 2026/12/16 04:01:22 by psaldana         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,13 +16,18 @@ t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *))
 {
 	t_list	*result;
 	t_list	*new_node;
+	void	*content;
 
+	if (!lst || !f || !del)
+		return (NULL);
 	result = NULL;
 	while (lst)
 	{
-		new_node = ft_lstnew(f(lst->content));
+		content = f(lst->content);
+		new_node = ft_lstnew(content);
 		if (!new_node)
 		{
+			del(content);
 			ft_lstclear(&result, del);
 			return (NULL);
 		}
